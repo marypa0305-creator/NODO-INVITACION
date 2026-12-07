@@ -3,20 +3,210 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NODO | Prueba de Conexión</title>
+  <title>NODO Estudio Digital | Invitación</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 500px; margin: 40px auto; padding: 20px; line-height: 1.5; }
-    .card { border: 1px solid #ddd; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
-    input, select, button { width: 100%; padding: 10px; margin-top: 8px; box-sizing: border-box; }
-    button { background: #111; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
-    .pase { background: #f4f4f4; padding: 15px; border-radius: 8px; text-align: center; display: none; margin-top: 15px; }
+    :root {
+      --bg-papel: #F9F7F2;
+      --tarjeta: #FFFFFF;
+      --primario: #2C3E50;
+      --acento: #C5A059;
+      --texto: #222222;
+      --borde: #E5E0D5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg-papel);
+      color: var(--texto);
+      line-height: 1.5;
+    }
+
+    /* SOBRE CON SELLO DE LACRE */
+    #pantalla-sobre {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: linear-gradient(160deg, #F5F1E8 0%, #EAE3D5 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    #pantalla-sobre.abierto {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .sobre-caja {
+      position: relative;
+      width: min(360px, 90vw);
+      height: 230px;
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.10);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .sobre-solapa {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 115px;
+      background: #F2ECE0;
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      border-bottom: 1px solid var(--borde);
+      transform-origin: top center;
+      transition: transform 0.6s ease;
+    }
+
+    #pantalla-sobre.abierto .sobre-solapa {
+      transform: rotateX(180deg);
+    }
+
+    .sello-lacre {
+      position: relative;
+      z-index: 2;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--acento), #8F6D2E);
+      color: #FFFFFF;
+      border: 3px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22), inset 0 2px 4px rgba(255,255,255,0.35);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease;
+    }
+
+    .sello-lacre:hover {
+      transform: scale(1.06);
+    }
+
+    .sobre-meta {
+      margin-top: 22px;
+      max-width: 340px;
+    }
+
+    .sobre-meta small {
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--acento);
+      font-weight: 600;
+    }
+
+    .sobre-meta h2 {
+      margin: 6px 0 4px;
+      color: var(--primario);
+      font-size: 1.5rem;
+    }
+
+    /* CONTENIDO PRINCIPAL */
+    .contenedor {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 36px 20px 96px;
+    }
+
+    .card {
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 11px 12px;
+      margin-top: 8px;
+      border-radius: 8px;
+      border: 1px solid #D5CFC4;
+      font-size: 1rem;
+    }
+
+    .btn-primario {
+      background: var(--primario);
+      color: #FFFFFF;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pase {
+      background: var(--bg-papel);
+      border: 1px dashed var(--acento);
+      padding: 16px;
+      border-radius: 10px;
+      text-align: center;
+      display: none;
+      margin-top: 16px;
+    }
+
+    /* BOTÓN FLOTANTE DE MÚSICA */
+    #btn-musica {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 900;
+      width: auto;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--primario);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+    }
   </style>
 </head>
 <body>
 
-  <div id="loader">Cargando invitación...</div>
+  <!-- OVERLAY DE SOBRE Y SELLO DE LACRE -->
+  <div id="pantalla-sobre">
+    <div class="sobre-caja">
+      <div class="sobre-solapa"></div>
+      <button class="sello-lacre" id="btn-abrir-sello" type="button" onclick="abrirInvitacion()">
+        ABRIR
+      </button>
+    </div>
+    <div class="sobre-meta">
+      <small id="sobre-tipo">Cargando evento</small>
+      <h2 id="sobre-titulo">NODO Estudio Digital</h2>
+      <p id="sobre-aviso">Toca el sello para abrir y activar la música</p>
+    </div>
+  </div>
 
-  <div id="contenido" style="display:none;">
+  <!-- AUDIO OCULTO SINCRONIZADO -->
+  <audio id="audio-fondo" loop preload="auto"></audio>
+
+  <!-- BOTÓN FLOTANTE PARA PAUSAR / REANUDAR MÚSICA -->
+  <button id="btn-musica" type="button" onclick="toggleMusica()">♪ Pausar música</button>
+
+  <!-- INVITACIÓN -->
+  <div class="contenedor" id="contenido" style="display:none;">
     <div class="card">
       <small id="tipo_evento"></small>
       <h1 id="titulo"></h1>
@@ -26,7 +216,7 @@
       <p><strong>Recepción:</strong> <span id="recepcion"></span></p>
     </div>
 
-    <!-- Módulo RSVP (solo se muestra si paquete >= 2) -->
+    <!-- MÓDULO RSVP (paquete >= 2) -->
     <div class="card" id="modulo-rsvp" style="display:none;">
       <h3>Confirmar Asistencia</h3>
       <input type="text" id="nombre" placeholder="Tu nombre completo" required>
@@ -36,7 +226,7 @@
         <option value="No podré asistir">No podré asistir</option>
       </select>
       <input type="text" id="mensaje" placeholder="Mensaje para los anfitriones (opcional)">
-      <button onclick="enviarRSVP()">Confirmar y generar pase</button>
+      <button class="btn-primario" type="button" onclick="enviarRSVP()">Confirmar y generar pase</button>
 
       <div class="pase" id="resultado-pase">
         <strong>¡Confirmación lista!</strong>
@@ -49,7 +239,15 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbwAzl9zE8Y-KVHibUxfqEg6opBt-xyDPOAx9MNs_HOnrwPuPZpWACXmkyfmS5v-a0GZ2g/exec";
     const params = new URLSearchParams(window.location.search);
-    const eventoId = params.get("id") || "boda-ana-luis"; // Usa boda-ana-luis por defecto en pruebas
+    const eventoId = params.get("id") || "boda-ana-luis";
+
+    let musicaActiva = false;
+
+    function aplicarColores(ev) {
+      const root = document.documentElement;
+      if (ev.color_primario) root.style.setProperty("--primario", ev.color_primario);
+      if (ev.color_acento) root.style.setProperty("--acento", ev.color_acento);
+    }
 
     async function cargarEvento() {
       try {
@@ -57,27 +255,76 @@
         const data = await res.json();
 
         if (!data.ok) {
-          document.getElementById("loader").innerText = "Invitación no encontrada.";
+          document.getElementById("sobre-titulo").innerText = "Invitación no encontrada";
+          document.getElementById("sobre-aviso").innerText = "Verifica el identificador del evento.";
           return;
         }
 
         const ev = data.evento;
-        document.getElementById("tipo_evento").innerText = ev.tipo_evento;
-        document.getElementById("titulo").innerText = ev.titulo;
-        document.getElementById("frase").innerText = ev.frase;
-        document.getElementById("fecha").innerText = new Date(ev.fecha).toLocaleString("es-MX");
-        document.getElementById("ceremonia").innerText = ev.lugar_ceremonia;
-        document.getElementById("recepcion").innerText = ev.lugar_recepcion;
+        aplicarColores(ev);
 
-        // Encender módulos según paquete contratado
+        // Datos en sobre y en tarjeta principal
+        document.getElementById("sobre-tipo").innerText = ev.tipo_evento || "Invitación Digital";
+        document.getElementById("sobre-titulo").innerText = ev.titulo || "NODO";
+        document.getElementById("tipo_evento").innerText = ev.tipo_evento || "";
+        document.getElementById("titulo").innerText = ev.titulo || "";
+        document.getElementById("frase").innerText = ev.frase || "";
+        document.getElementById("fecha").innerText = ev.fecha ? new Date(ev.fecha).toLocaleString("es-MX") : "";
+        document.getElementById("ceremonia").innerText = ev.lugar_ceremonia || "";
+        document.getElementById("recepcion").innerText = ev.lugar_recepcion || "";
+
+        // Configurar audio si existe musica_url
+        const audio = document.getElementById("audio-fondo");
+        if (ev.musica_url && String(ev.musica_url).trim() !== "") {
+          audio.src = String(ev.musica_url).trim();
+        } else {
+          document.getElementById("sobre-aviso").innerText = "Toca el sello para abrir tu invitación";
+        }
+
         if (Number(ev.paquete) >= 2) {
           document.getElementById("modulo-rsvp").style.display = "block";
         }
 
-        document.getElementById("loader").style.display = "none";
         document.getElementById("contenido").style.display = "block";
       } catch (err) {
-        document.getElementById("loader").innerText = "Error de conexión: " + err;
+        document.getElementById("sobre-titulo").innerText = "Error de conexión";
+        document.getElementById("sobre-aviso").innerText = String(err);
+      }
+    }
+
+    function abrirInvitacion() {
+      document.getElementById("pantalla-sobre").classList.add("abierto");
+
+      const audio = document.getElementById("audio-fondo");
+      const btnMusica = document.getElementById("btn-musica");
+
+      if (audio.src) {
+        audio.play().then(() => {
+          musicaActiva = true;
+          btnMusica.style.display = "block";
+          btnMusica.innerText = "♪ Pausar música";
+        }).catch(() => {
+          // Si el archivo de audio falla o bloquea reproducción, igual muestra control
+          musicaActiva = false;
+          btnMusica.style.display = "block";
+          btnMusica.innerText = "♪ Reproducir música";
+        });
+      }
+    }
+
+    function toggleMusica() {
+      const audio = document.getElementById("audio-fondo");
+      const btnMusica = document.getElementById("btn-musica");
+      if (!audio.src) return;
+
+      if (musicaActiva) {
+        audio.pause();
+        musicaActiva = false;
+        btnMusica.innerText = "♪ Reproducir música";
+      } else {
+        audio.play();
+        musicaActiva = true;
+        btnMusica.innerText = "♪ Pausar música";
       }
     }
 
